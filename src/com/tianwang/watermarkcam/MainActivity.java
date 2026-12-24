@@ -370,8 +370,8 @@ public class MainActivity extends Activity {
         }
         if (prefs.getBoolean("showGps", true)) {
             if (lastLocation != null) {
-                lines.add(String.format(Locale.US, "GPS：%.6f, %.6f  精度±%.0fm",
-                        lastLocation.getLatitude(), lastLocation.getLongitude(), lastLocation.getAccuracy()));
+                lines.add(String.format(Locale.US, "GPS：%.6f, %.6f",
+                        lastLocation.getLatitude(), lastLocation.getLongitude()));
                 if (prefs.getBoolean("showAltitude", false) && lastLocation.hasAltitude()) {
                     lines.add(String.format(Locale.US, "海拔：%.0f m", lastLocation.getAltitude()));
                 }
