@@ -306,7 +306,7 @@ public class MainActivity extends Activity {
         albumBtn = new android.widget.ImageButton(this);
         albumBtn.setBackground(rounded(0x8C0A1420, 12));
         albumBtn.setScaleType(android.widget.ImageView.ScaleType.CENTER_CROP);
-        albumBtn.setPadding(dp(2), dp(2), dp(2), dp(2));
+        albumBtn.setPadding(dp(5), dp(5), dp(5), dp(5));
         albumBtn.setOnClickListener(v -> startActivity(
                 new Intent(this, AlbumActivity.class)));
         FrameLayout.LayoutParams alblp = new FrameLayout.LayoutParams(dp(56), dp(56));
@@ -318,7 +318,7 @@ public class MainActivity extends Activity {
         settingsBtn = new android.widget.ImageButton(this);
         settingsBtn.setImageResource(R.drawable.ic_settings);
         settingsBtn.setBackground(rounded(0x8C0A1420, 12));
-        settingsBtn.setPadding(dp(12), dp(12), dp(12), dp(12));
+        settingsBtn.setPadding(dp(11), dp(11), dp(11), dp(11));
         settingsBtn.setColorFilter(0xFFFFFFFF);
         settingsBtn.setOnClickListener(v -> showSettings());
         FrameLayout.LayoutParams setlp = new FrameLayout.LayoutParams(dp(56), dp(56));
