@@ -200,12 +200,13 @@ public class MainActivity extends Activity {
         topIcons.setOrientation(LinearLayout.HORIZONTAL);
 
         android.widget.ImageButton flashBtn = new android.widget.ImageButton(this);
-        flashBtn.setImageResource(R.drawable.ic_flash);
+        flashBtn.setImageResource(R.drawable.ic_flash_off);
         flashBtn.setBackgroundColor(0x00000000);
         flashBtn.setPadding(dp(10), dp(10), dp(10), dp(10));
         flashBtn.setColorFilter(0xFFFFFFFF);
         flashBtn.setOnClickListener(v -> {
             flashOn = !flashOn;
+            flashBtn.setImageResource(flashOn ? R.drawable.ic_flash : R.drawable.ic_flash_off);
             flashBtn.setColorFilter(flashOn ? 0xFFFFC107 : 0xFFFFFFFF);
             Toast.makeText(this, flashOn ? "闪光灯开" : "闪光灯关", Toast.LENGTH_SHORT).show();
         });
@@ -307,6 +308,7 @@ public class MainActivity extends Activity {
         albumBtn.setBackground(rounded(0x8C0A1420, 12));
         albumBtn.setScaleType(android.widget.ImageView.ScaleType.CENTER_CROP);
         albumBtn.setPadding(dp(5), dp(5), dp(5), dp(5));
+        albumBtn.setImageResource(R.drawable.ic_photo);
         albumBtn.setOnClickListener(v -> startActivity(
                 new Intent(this, AlbumActivity.class)));
         FrameLayout.LayoutParams alblp = new FrameLayout.LayoutParams(dp(56), dp(56));

@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Tabler Icons (MIT license) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="28dp" android:height="28dp"
+    android:width="24dp" android:height="24dp"
     android:viewportWidth="24" android:viewportHeight="24">
-    <path android:fillColor="#00000000"
-        android:strokeColor="#FFFFFF" android:strokeWidth="1.8"
-        android:strokeLineJoin="round"
-        android:pathData="M13,2.5L4.5,13.5h5.2L8.8,21.5l8.7,-11h-5.2z"/>
+    <path android:pathData="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11" android:strokeColor="#FFFFFF" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000"/>
 </vector>

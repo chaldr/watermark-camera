@@ -19,6 +19,6 @@ if [ ! -f debug.keystore ]; then
     -dname "CN=Android Debug,O=Android,C=US" >/dev/null 2>&1
 fi
 $BT/apksigner sign --ks debug.keystore --ks-pass pass:android --key-pass pass:android \
-  --out watermark-camera-v33.apk build/aligned.apk
-$BT/apksigner verify watermark-camera-v33.apk && echo BUILD_OK
-ls -l watermark-camera-v33.apk
+  --out watermark-camera-v34.apk build/aligned.apk
+$BT/apksigner verify watermark-camera-v34.apk && echo BUILD_OK
+ls -l watermark-camera-v34.apk
