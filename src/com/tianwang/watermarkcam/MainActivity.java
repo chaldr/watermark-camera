@@ -307,7 +307,7 @@ public class MainActivity extends Activity {
         albumBtn = new android.widget.ImageButton(this);
         albumBtn.setBackground(rounded(0x8C0A1420, 12));
         albumBtn.setScaleType(android.widget.ImageView.ScaleType.CENTER_CROP);
-        albumBtn.setPadding(dp(11), dp(11), dp(11), dp(11));
+        albumBtn.setPadding(dp(8), dp(8), dp(8), dp(8));
         albumBtn.setColorFilter(0xFFFFFFFF);
         albumBtn.setImageResource(R.drawable.ic_photo);
         albumBtn.setOnClickListener(v -> startActivity(
