@@ -307,7 +307,8 @@ public class MainActivity extends Activity {
         albumBtn = new android.widget.ImageButton(this);
         albumBtn.setBackground(rounded(0x8C0A1420, 12));
         albumBtn.setScaleType(android.widget.ImageView.ScaleType.CENTER_CROP);
-        albumBtn.setPadding(dp(10), dp(10), dp(10), dp(10));
+        albumBtn.setPadding(dp(11), dp(11), dp(11), dp(11));
+        albumBtn.setColorFilter(0xFFFFFFFF);
         albumBtn.setImageResource(R.drawable.ic_photo);
         albumBtn.setOnClickListener(v -> startActivity(
                 new Intent(this, AlbumActivity.class)));
@@ -720,26 +721,8 @@ public class MainActivity extends Activity {
 
     // ---------- location ----------
     private void refreshAlbumThumb() {
-        if (albumBtn == null) return;
-        new Thread(() -> {
-            try {
-                android.database.Cursor c = getContentResolver().query(
-                        MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
-                        new String[]{MediaStore.Images.Media._ID},
-                        MediaStore.Images.Media.RELATIVE_PATH + " LIKE ?",
-                        new String[]{"%水印相机%"},
-                        MediaStore.Images.Media.DATE_ADDED + " DESC");
-                if (c != null && c.moveToFirst()) {
-                    long id = c.getLong(0);
-                    Uri uri = android.content.ContentUris.withAppendedId(
-                            MediaStore.Images.Media.EXTERNAL_CONTENT_URI, id);
-                    Bitmap thumb = getContentResolver().loadThumbnail(
-                            uri, new android.util.Size(200, 200), null);
-                    runOnUiThread(() -> albumBtn.setImageBitmap(thumb));
-                }
-                if (c != null) c.close();
-            } catch (Exception ignored) {}
-        }).start();
+        // Album button uses a fixed icon, not the latest photo thumbnail.
+        if (albumBtn != null) albumBtn.setImageResource(R.drawable.ic_photo);
     }
 
     private void startLocation() {
