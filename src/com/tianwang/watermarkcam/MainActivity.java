@@ -1024,9 +1024,11 @@ public class MainActivity extends Activity {
         if (bottomBar == null || captureBtn == null) return;
         boolean landscape = getResources().getConfiguration().orientation
                 == android.content.res.Configuration.ORIENTATION_LANDSCAPE;
+        int rot = getWindowManager().getDefaultDisplay().getRotation();
+        boolean reverseLandscape = landscape && rot == android.view.Surface.ROTATION_270;
         if (topIcons != null) {
             FrameLayout.LayoutParams tilp = (FrameLayout.LayoutParams) topIcons.getLayoutParams();
-            if (landscape) {
+            if (landscape && !reverseLandscape) {
                 tilp.gravity = Gravity.TOP | Gravity.START;
                 tilp.setMargins(dp(6), dp(6), 0, 0);
             } else {
@@ -1040,10 +1042,11 @@ public class MainActivity extends Activity {
         if (landscape) {
             blp.width = ViewGroup.LayoutParams.WRAP_CONTENT;
             blp.height = ViewGroup.LayoutParams.MATCH_PARENT;
-            blp.gravity = Gravity.END | Gravity.CENTER_VERTICAL;
+            blp.gravity = (reverseLandscape ? Gravity.START : Gravity.END) | Gravity.CENTER_VERTICAL;
             caplp.gravity = Gravity.CENTER;
             caplp.setMargins(0, 0, 0, 0);
-            bottomBar.setPadding(dp(10), dp(16), dp(18), dp(16));
+            bottomBar.setPadding(reverseLandscape ? dp(18) : dp(10), dp(16),
+                    reverseLandscape ? dp(10) : dp(18), dp(16));
             if (albumBtn != null) {
                 FrameLayout.LayoutParams al = (FrameLayout.LayoutParams) albumBtn.getLayoutParams();
                 al.gravity = Gravity.CENTER_HORIZONTAL | Gravity.BOTTOM;
@@ -1096,8 +1099,8 @@ public class MainActivity extends Activity {
         if (watermarkPreview != null) {
             FrameLayout.LayoutParams wlp =
                     (FrameLayout.LayoutParams) watermarkPreview.getLayoutParams();
-            wlp.gravity = Gravity.BOTTOM | Gravity.START;
-            // Landscape: flush to bottom-left corner; portrait: above shutter bar.
+            wlp.gravity = Gravity.BOTTOM | (reverseLandscape ? Gravity.END : Gravity.START);
+            // Landscape: flush to bottom corner opposite shutter; portrait: above shutter bar.
             wlp.setMargins(dp(12), 0, dp(12), landscape ? dp(12) : dp(124));
             watermarkPreview.setLayoutParams(wlp);
         }
