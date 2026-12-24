@@ -339,6 +339,7 @@ public class MainActivity extends Activity {
         root.addView(bar, blp);
 
         setContentView(root);
+        applyRotationLock();
         applyOrientationLayout();
         updatePreview();
     }
@@ -543,6 +544,7 @@ public class MainActivity extends Activity {
         android.widget.Switch cbAddr = addSwitch(form, "地点（地址）", prefs.getBoolean("showAddress", true));
         android.widget.Switch cbGps = addSwitch(form, "GPS 经纬度", prefs.getBoolean("showGps", true));
         android.widget.Switch cbAlt = addSwitch(form, "海拔", prefs.getBoolean("showAltitude", false));
+        android.widget.Switch cbLock = addSwitch(form, "旋转锁定（锁定当前方向）", prefs.getBoolean("lockRotation", false));
 
         Button saveTpl = new Button(this);
         saveTpl.setText("＋ 把当前设置存为模板");
@@ -672,7 +674,9 @@ public class MainActivity extends Activity {
                     .putBoolean("showAddress", cbAddr.isChecked())
                     .putBoolean("showGps", cbGps.isChecked())
                     .putBoolean("showAltitude", cbAlt.isChecked())
+                    .putBoolean("lockRotation", cbLock.isChecked())
                     .apply();
+            applyRotationLock();
             updatePreview();
             Toast.makeText(this, "已保存，下次打开自动沿用", Toast.LENGTH_SHORT).show();
             dialog.dismiss();
@@ -1018,6 +1022,23 @@ public class MainActivity extends Activity {
         int d = displayRotationDegrees();
         return frontCamera ? (sensorOrientation + d) % 360
                            : (sensorOrientation - d + 360) % 360;
+    }
+
+    private void applyRotationLock() {
+        if (prefs != null && prefs.getBoolean("lockRotation", false)) {
+            int rot = getWindowManager().getDefaultDisplay().getRotation();
+            int o = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT;
+            if (rot == android.view.Surface.ROTATION_90)
+                o = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE;
+            else if (rot == android.view.Surface.ROTATION_270)
+                o = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_REVERSE_LANDSCAPE;
+            else if (rot == android.view.Surface.ROTATION_180)
+                o = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_REVERSE_PORTRAIT;
+            setRequestedOrientation(o);
+        } else {
+            setRequestedOrientation(
+                    android.content.pm.ActivityInfo.SCREEN_ORIENTATION_FULL_SENSOR);
+        }
     }
 
     private void applyOrientationLayout() {
